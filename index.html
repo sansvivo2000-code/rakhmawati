@@ -1,0 +1,264 @@
+import React, { useState } from 'react';
+import { Play, Pause, RotateCcw, Clock, AlertCircle, Heart, Baby } from 'lucide-react';
+
+const BabyMassageGuide = () => {
+  const [activeVideo, setActiveVideo] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const videos = [
+    {
+      id: 1,
+      title: "Persiapan Pijat Bayi",
+      duration: "3 menit",
+      category: "Dasar",
+      steps: [
+        "Cuci tangan hingga bersih dengan sabun",
+        "Siapkan ruangan hangat (26-28°C)",
+        "Siapkan minyak/baby oil yang aman",
+        "Pastikan bayi dalam kondisi tenang",
+        "Lepaskan perhiasan yang dapat melukai"
+      ],
+      tips: "Waktu terbaik: setelah mandi atau sebelum tidur"
+    },
+    {
+      id: 2,
+      title: "Pijat Wajah & Kepala",
+      duration: "5 menit",
+      category: "Teknik",
+      steps: [
+        "Usap lembut dahi dari tengah ke samping",
+        "Pijat pelipis dengan gerakan memutar",
+        "Usap area sekitar mata dengan lembut",
+        "Pijat pipi dari atas ke bawah",
+        "Pijat belakang telinga dengan gerakan memutar"
+      ],
+      tips: "Manfaat: meredakan hidung tersumbat, membantu relaksasi"
+    },
+    {
+      id: 3,
+      title: "Pijat Dada & Perut",
+      duration: "7 menit",
+      category: "Teknik",
+      steps: [
+        "Gerakan 'Love' - usap dada membentuk hati",
+        "Gerakan melingkar searah jarum jam di perut",
+        "Teknik 'I Love You' untuk atasi kolik",
+        "Gerakan mendorong lembut dari atas ke bawah",
+        "Hindari area pusar jika belum sembuh"
+      ],
+      tips: "Manfaat: membantu pencernaan, mengurangi kolik dan kembung"
+    },
+    {
+      id: 4,
+      title: "Pijat Tangan & Kaki",
+      duration: "6 menit",
+      category: "Teknik",
+      steps: [
+        "Pijat lengan dengan gerakan 'milking'",
+        "Putar pergelangan tangan dengan lembut",
+        "Pijat telapak tangan dan jari-jari",
+        "Pijat kaki dari paha ke pergelangan",
+        "Tekan lembut titik refleksi di telapak kaki"
+      ],
+      tips: "Manfaat: meningkatkan sirkulasi, merangsang motorik"
+    },
+    {
+      id: 5,
+      title: "Pijat Punggung",
+      duration: "5 menit",
+      category: "Teknik",
+      steps: [
+        "Posisikan bayi tengkurap di pangkuan",
+        "Usap punggung dari leher ke bokong",
+        "Gerakan melingkar di sepanjang tulang belakang",
+        "Pijat bahu dengan gerakan memutar",
+        "Akhiri dengan usapan lembut keseluruhan"
+      ],
+      tips: "Manfaat: memperkuat otot punggung, meredakan ketegangan"
+    },
+    {
+      id: 6,
+      title: "Penutupan & Tips Keamanan",
+      duration: "4 menit",
+      category: "Penutup",
+      steps: [
+        "Bungkus bayi dengan handuk hangat",
+        "Berikan pelukan dan skin-to-skin",
+        "Tawarkan ASI/susu untuk hidrasi",
+        "Amati respons bayi setelah pijat",
+        "Catat perkembangan dan reaksi bayi"
+      ],
+      tips: "Hentikan jika bayi menangis keras, muntah, atau tidak nyaman"
+    }
+  ];
+
+  const safetyNotes = [
+    "Jangan pijat saat bayi lapar atau terlalu kenyang",
+    "Hindari pijat jika bayi demam atau sakit",
+    "Gunakan tekanan yang sangat lembut",
+    "Perhatikan tanda-tanda ketidaknyamanan",
+    "Konsultasi dokter jika bayi memiliki kondisi khusus"
+  ];
+
+  const benefits = [
+    { icon: "😴", text: "Meningkatkan kualitas tidur" },
+    { icon: "💪", text: "Memperkuat ikatan orang tua-bayi" },
+    { icon: "🍼", text: "Membantu pencernaan & mengurangi kolik" },
+    { icon: "📈", text: "Merangsang perkembangan motorik" },
+    { icon: "❤️", text: "Meningkatkan sistem imun" },
+    { icon: "😊", text: "Mengurangi stres & tangisan bayi" }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-blue-50 to-purple-50 p-6">
+      <div className="max-w-6xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <Baby className="w-12 h-12 text-pink-500" />
+            <h1 className="text-4xl font-bold text-gray-800">Panduan Pijat Bayi</h1>
+          </div>
+          <p className="text-gray-600 text-lg">Teknik pijat bayi yang aman dan efektif untuk tumbuh kembang optimal</p>
+        </div>
+
+        {/* Benefits Section */}
+        <div className="bg-white rounded-2xl shadow-lg p-6 mb-8">
+          <h2 className="text-2xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+            <Heart className="w-6 h-6 text-red-500" />
+            Manfaat Pijat Bayi
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            {benefits.map((benefit, idx) => (
+              <div key={idx} className="flex items-center gap-3 p-3 bg-gradient-to-r from-pink-50 to-purple-50 rounded-lg">
+                <span className="text-3xl">{benefit.icon}</span>
+                <span className="text-sm text-gray-700">{benefit.text}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {/* Video List */}
+          <div className="md:col-span-1 space-y-3">
+            <h2 className="text-xl font-bold text-gray-800 mb-4">Daftar Tutorial</h2>
+            {videos.map((video, idx) => (
+              <button
+                key={video.id}
+                onClick={() => {
+                  setActiveVideo(idx);
+                  setIsPlaying(false);
+                }}
+                className={`w-full text-left p-4 rounded-xl transition-all ${
+                  activeVideo === idx
+                    ? 'bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-lg scale-105'
+                    : 'bg-white text-gray-700 hover:shadow-md'
+                }`}
+              >
+                <div className="flex items-start justify-between">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className={`text-xs px-2 py-1 rounded-full ${
+                        activeVideo === idx ? 'bg-white text-pink-500' : 'bg-pink-100 text-pink-600'
+                      }`}>
+                        {video.category}
+                      </span>
+                    </div>
+                    <h3 className="font-semibold mb-1">{video.title}</h3>
+                    <div className="flex items-center gap-1 text-sm opacity-80">
+                      <Clock className="w-3 h-3" />
+                      <span>{video.duration}</span>
+                    </div>
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* Main Content */}
+          <div className="md:col-span-2 space-y-6">
+            {/* Video Player Mockup */}
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+              <div className="relative bg-gradient-to-br from-pink-400 to-purple-500 aspect-video flex items-center justify-center">
+                <div className="text-center text-white">
+                  <Baby className="w-20 h-20 mx-auto mb-4 opacity-90" />
+                  <h3 className="text-2xl font-bold mb-2">{videos[activeVideo].title}</h3>
+                  <p className="text-sm opacity-90">Video Tutorial Interaktif</p>
+                </div>
+                
+                {/* Play Button Overlay */}
+                <button
+                  onClick={() => setIsPlaying(!isPlaying)}
+                  className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30 hover:bg-opacity-40 transition-all"
+                >
+                  {isPlaying ? (
+                    <Pause className="w-20 h-20 text-white opacity-80" />
+                  ) : (
+                    <Play className="w-20 h-20 text-white opacity-80" />
+                  )}
+                </button>
+              </div>
+
+              {/* Video Controls */}
+              <div className="p-4 bg-gray-50 flex items-center justify-between">
+                <button
+                  onClick={() => setIsPlaying(!isPlaying)}
+                  className="flex items-center gap-2 px-4 py-2 bg-pink-500 text-white rounded-lg hover:bg-pink-600 transition-colors"
+                >
+                  {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                  {isPlaying ? 'Jeda' : 'Mulai'}
+                </button>
+                <button className="flex items-center gap-2 px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">
+                  <RotateCcw className="w-4 h-4" />
+                  Ulangi
+                </button>
+              </div>
+            </div>
+
+            {/* Steps */}
+            <div className="bg-white rounded-2xl shadow-lg p-6">
+              <h3 className="text-xl font-bold text-gray-800 mb-4">Langkah-langkah</h3>
+              <div className="space-y-3">
+                {videos[activeVideo].steps.map((step, idx) => (
+                  <div key={idx} className="flex gap-3 items-start">
+                    <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-pink-500 to-purple-500 text-white rounded-full flex items-center justify-center font-bold">
+                      {idx + 1}
+                    </div>
+                    <p className="text-gray-700 pt-1">{step}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Tips */}
+              <div className="mt-6 p-4 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl border-l-4 border-amber-400">
+                <p className="font-semibold text-amber-800 mb-1">💡 Tips Penting:</p>
+                <p className="text-amber-700">{videos[activeVideo].tips}</p>
+              </div>
+            </div>
+
+            {/* Safety Notes */}
+            <div className="bg-white rounded-2xl shadow-lg p-6">
+              <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                <AlertCircle className="w-6 h-6 text-red-500" />
+                Catatan Keamanan
+              </h3>
+              <ul className="space-y-2">
+                {safetyNotes.map((note, idx) => (
+                  <li key={idx} className="flex gap-2 items-start text-gray-700">
+                    <span className="text-red-500 font-bold">•</span>
+                    <span>{note}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 p-3 bg-red-50 rounded-lg">
+                <p className="text-sm text-red-700">
+                  <strong>⚠️ Penting:</strong> Jika bayi memiliki kondisi medis khusus, konsultasikan dengan dokter atau perawat sebelum melakukan pijat bayi.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer CTA */}
+        <div className="mt-8 bg-gradient-to-r from-pink-500 to-purple-500 rounded-2xl shadow-lg p-8 text-center text-white">
+          <h2 className="text-2xl font-bold mb-3">Ingin Belajar Langsung dengan Ahli?</h2>
+          <p className="mb-6 opacity-90">Dapatkan pelatihan
